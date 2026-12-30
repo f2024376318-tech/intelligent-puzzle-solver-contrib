@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Puzzle Solver Studio — Intelligent AI Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">Puzzle Solver Studio</h1>
+          <p class="brand-sub">CSP &bull; Informed Search &bull; Logic Inference &bull; DLX &bull; DPLL SAT</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" role="tablist" aria-label="Puzzle modules">
+        <button class="nav-tab active" data-tab="sudoku" role="tab" aria-selected="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v18H3z"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+          <span>Sudoku</span>
+        </button>
+        <button class="nav-tab" data-tab="sliding" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m7 7 5-5 5 5"/><path d="m7 17 5 5 5-5"/><path d="M12 2v20"/></svg>
+          <span>8-Puzzle</span>
+        </button>
+        <button class="nav-tab" data-tab="nqueens" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m2 4 3 12h14l3-12-6 7-4-7-4 7-6-7z"/><path d="M5 20h14"/></svg>
+          <span>N-Queens</span>
+        </button>
+        <button class="nav-tab" data-tab="benchmarks" role="tab" aria-selected="false">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 16v-5"/><path d="M12 16V8"/><path d="M17 16v-3"/></svg>
+          <span>Benchmarks</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== SUDOKU TAB ==================== -->
+    <section id="tab-sudoku" class="tab-panel active" role="tabpanel">
+      <div class="panel-grid">
+        <div class="card board-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">9&times;9 Sudoku Workspace</h2>
+              <p class="card-desc">Click any cell and type 1&ndash;9 (0/Backspace to clear) or load a preset.</p>
+            </div>
+            <span id="sudoku-status-badge" class="badge badge-indigo">Ready</span>
+          </div>
+
+          <div id="sudoku-board" class="sudoku-board" role="grid" aria-label="Sudoku 9 by 9 grid"></div>
+
+          <div class="board-footer">
+            <div class="legend">
+              <span class="legend-item"><span class="swatch swatch-given"></span>Given</span>
+              <span class="legend-item"><span class="swatch swatch-solved"></span>Solved</span>
+              <span class="legend-item"><span class="swatch swatch-hint"></span>Hint Focus</span>
+              <span class="legend-item"><span class="swatch swatch-conflict"></span>Conflict</span>
+            </div>
+            <span id="sudoku-trace-status" class="mono-muted"></span>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <h3 class="section-label">Controls</h3>
+            <div class="field-row">
+              <label for="sudoku-preset">Preset Puzzle</label>
+              <select id="sudoku-preset"></select>
+            </div>
+            <div class="field-row">
+              <label for="sudoku-algo">Solver Algorithm</label>
+              <select id="sudoku-algo">
+                <option value="ac3">CSP (AC-3 + MRV + LCV)</option>
+                <option value="csp">CSP (MRV + Degree + LCV + FC)</option>
+                <option value="logic_csp">Hybrid (Logic Engine + AC-3 CSP)</option>
+                <option value="dlx">Algorithm X (Dancing Links / DLX)</option>
+                <option value="sat">DPLL SAT Solver (CNF)</option>
+                <option value="naive">Baseline: Naive Backtracking</option>
+              </select>
+            </div>
+            <div class="field-row">
+              <label for="sudoku-hint-level">Hint Verbosity</label>
+              <select id="sudoku-hint-level">
+                <option value="1">Level 1 &mdash; Focus Region</option>
+                <option value="2">Level 2 &mdash; Rule Name</option>
+                <option value="3" selected>Level 3 &mdash; Value &amp; Proof</option>
+              </select>
+            </div>
+            <div class="btn-grid">
+              <button id="btn-sudoku-solve" class="btn btn-primary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                Solve
+              </button>
+              <button id="btn-sudoku-hint" class="btn btn-accent">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+                Explain Hint
+              </button>
+              <button id="btn-sudoku-animate" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+                Animate Trace
+              </button>
+              <button id="btn-sudoku-compare" class="btn btn-secondary">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                Compare All
+              </button>
+              <button id="btn-sudoku-reset" class="btn btn-ghost">Reset Preset</button>
+              <button id="btn-sudoku-clear" class="btn btn-ghost">Clear Board</button>
+            </div>
+          </div>
+
+          <div class="card" id="sudoku-hint-card">
+            <div class="card-header-sm">
+              <h3 class="section-label">Logic Engine Explanation</h3>
+              <button id="btn-apply-hint" class="btn-link" hidden>Apply Value</button>
+            </div>
+            <div id="sudoku-hint-body" class="hint-body">
+              Request a hint to inspect a forward-chaining deduction (Naked/Hidden Singles, Naked/Hidden Pairs, Pointing Candidates, Box-Line Reduction, or AC-3 fallback).
+            </div>
+          </div>
+
+          <div class="card" id="sudoku-metrics-card">
+            <h3 class="section-label">Run Metrics &amp; Algorithm Comparison</h3>
+            <div id="sudoku-metrics" class="metrics-placeholder">Solve or compare algorithms to inspect runtime, nodes explored, and backtracks.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8-PUZZLE TAB ==================== -->
+    <section id="tab-sliding" class="tab-panel" role="tabpanel">
+      <div class="panel-grid">
+        <div class="card board-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">8-Puzzle State-Space Search</h2>
+              <p class="card-desc">Click a tile adjacent to the blank slot to slide it manually, or solve with search.</p>
+            </div>
+            <span id="sliding-parity-badge" class="badge badge-emerald">Solvable</span>
+          </div>
+
+          <div id="sliding-board" class="sliding-board" aria-label="8-puzzle grid"></div>
+
+          <div class="playback-bar">
+            <button id="btn-slide-prev" class="btn btn-ghost btn-sm" disabled>Prev</button>
+            <span id="sliding-step-label" class="mono-muted">Step 0 / 0</span>
+            <button id="btn-slide-play" class="btn btn-primary btn-sm" disabled>Play Path</button>
+            <button id="btn-slide-next" class="btn btn-ghost btn-sm" disabled>Next</button>
+          </div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <h3 class="section-label">Search Configuration</h3>
+            <div class="field-row">
+              <label for="sliding-preset">Preset State</label>
+              <select id="sliding-preset"></select>
+            </div>
+            <div class="field-row">
+              <label for="sliding-algo">Search Algorithm</label>
+              <select id="sliding-algo">
+                <option value="astar_linear">A* (Linear Conflict &mdash; Optimal)</option>
+                <option value="astar_manhattan">A* (Manhattan Distance &mdash; Optimal)</option>
+                <option value="astar_misplaced">A* (Misplaced Tiles &mdash; Optimal)</option>
+                <option value="greedy">Greedy Best-First (Non-Optimal)</option>
+                <option value="ids">IDS (Iterative Deepening)</option>
+                <option value="bfs">Baseline: BFS (Uninformed)</option>
+              </select>
+            </div>
+            <div class="btn-grid">
+              <button id="btn-sliding-solve" class="btn btn-primary">Solve Path</button>
+              <button id="btn-sliding-compare" class="btn btn-accent">Compare Search</button>
+              <button id="btn-sliding-shuffle" class="btn btn-secondary">Shuffle (Solvable)</button>
+              <button id="btn-sliding-reset" class="btn btn-ghost">Reset Preset</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-label">Search Comparison Results</h3>
+            <div id="sliding-metrics" class="metrics-placeholder">Compare BFS, IDS, Greedy, and A* heuristics to observe optimality vs node expansion.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== N-QUEENS TAB ==================== -->
+    <section id="tab-nqueens" class="tab-panel" role="tabpanel">
+      <div class="panel-grid">
+        <div class="card board-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">N-Queens Constraint Satisfaction</h2>
+              <p class="card-desc">Visualizes conflict-free queen placement comparing backtracking vs CSP vs local search.</p>
+            </div>
+            <span id="nqueens-status-badge" class="badge badge-indigo">N = 8</span>
+          </div>
+          <div id="nqueens-board" class="nqueens-board" aria-label="N-Queens chessboard"></div>
+        </div>
+
+        <div class="side-stack">
+          <div class="card">
+            <h3 class="section-label">Configuration</h3>
+            <div class="field-row">
+              <label for="nqueens-n">Board Size (N): <strong id="nqueens-n-val" class="mono">8</strong></label>
+              <input id="nqueens-n" type="range" min="4" max="24" value="8" />
+            </div>
+            <div class="field-row">
+              <label for="nqueens-algo">Algorithm</label>
+              <select id="nqueens-algo">
+                <option value="csp">CSP (MRV + Forward Checking)</option>
+                <option value="min_conflicts">Min-Conflicts Local Search</option>
+                <option value="naive">Baseline: Naive Backtracking</option>
+              </select>
+            </div>
+            <div class="btn-grid">
+              <button id="btn-nqueens-solve" class="btn btn-primary">Solve</button>
+              <button id="btn-nqueens-compare" class="btn btn-accent">Compare All</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="section-label">Solver Performance</h3>
+            <div id="nqueens-metrics" class="metrics-placeholder">Solve or compare to inspect runtime and backtracks as N scales up.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BENCHMARKS TAB ==================== -->
+    <section id="tab-benchmarks" class="tab-panel" role="tabpanel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Evaluation &amp; Baseline Comparison Lab</h2>
+            <p class="card-desc">Measured outputs saved from <code>scripts/run_benchmarks.py</code> against naive baselines.</p>
+          </div>
+          <span id="bench-timestamp" class="mono-muted">Loading...</span>
+        </div>
+        <div id="bench-content" class="bench-stack">
+          <p class="metrics-placeholder">Loading benchmark results...</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Intelligent Puzzle Solver Suite &bull; UMT CCP C02 &bull; Pure Python Stdlib Engine</span>
+    <span>Course Topics: CSP &bull; Informed/Uninformed Search &bull; Logic &amp; KR &bull; DLX &amp; DPLL SAT</span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
