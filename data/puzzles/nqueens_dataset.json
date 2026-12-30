@@ -1,0 +1,7 @@
+[
+  { "id": "nq_04", "difficulty": "easy", "n": 4 },
+  { "id": "nq_08", "difficulty": "easy", "n": 8 },
+  { "id": "nq_12", "difficulty": "medium", "n": 12 },
+  { "id": "nq_16", "difficulty": "hard", "n": 16 },
+  { "id": "nq_20", "difficulty": "evil", "n": 20 }
+]

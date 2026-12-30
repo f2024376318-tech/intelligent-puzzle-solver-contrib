@@ -1,0 +1,45 @@
+[
+  {
+    "id": "slide_d04",
+    "difficulty": "easy",
+    "name": "Shallow Shuffle (Depth ~4)",
+    "state": [1, 2, 3, 5, 0, 6, 4, 7, 8],
+    "goal": [1, 2, 3, 4, 5, 6, 7, 8, 0]
+  },
+  {
+    "id": "slide_d08",
+    "difficulty": "easy",
+    "name": "Short Shuffle (Depth ~8)",
+    "state": [1, 3, 6, 5, 0, 2, 4, 7, 8],
+    "goal": [1, 2, 3, 4, 5, 6, 7, 8, 0]
+  },
+  {
+    "id": "slide_d12",
+    "difficulty": "medium",
+    "name": "Medium Shuffle (Depth ~12)",
+    "state": [4, 1, 2, 7, 5, 3, 0, 8, 6],
+    "goal": [1, 2, 3, 4, 5, 6, 7, 8, 0]
+  },
+  {
+    "id": "slide_d16",
+    "difficulty": "hard",
+    "name": "Deep Shuffle (Depth 16)",
+    "state": [8, 7, 2, 5, 0, 3, 1, 4, 6],
+    "goal": [1, 2, 3, 4, 5, 6, 7, 8, 0],
+    "note": "Exact optimal depth 16 instance verified via BFS"
+  },
+  {
+    "id": "slide_d20",
+    "difficulty": "evil",
+    "name": "Challenging (Depth ~20)",
+    "state": [7, 2, 4, 5, 0, 6, 8, 3, 1],
+    "goal": [1, 2, 3, 4, 5, 6, 7, 8, 0]
+  },
+  {
+    "id": "slide_unsolvable",
+    "difficulty": "edge",
+    "name": "Unsolvable Parity Swap",
+    "state": [1, 2, 3, 4, 5, 6, 8, 7, 0],
+    "goal": [1, 2, 3, 4, 5, 6, 7, 8, 0]
+  }
+]
