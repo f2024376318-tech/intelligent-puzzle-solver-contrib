@@ -9,6 +9,7 @@ from puzzle_solver.models import PuzzleError
 from puzzle_solver.sudoku import (
     LogicEngine,
     SOLVERS,
+    count_solutions,
     explain_next_hint,
     grid_to_string,
     is_valid_solution,
@@ -121,3 +122,20 @@ def test_record_steps_produces_trace():
     assert res.solved is True
     assert "steps" in res.extra
     assert len(res.extra["steps"]) > 0
+
+
+def test_count_solutions_unique_and_multiple():
+    grid = parse_grid(DATASET[0]["grid"])
+    assert count_solutions(grid, limit=2) == 1
+
+    solved = solve_dlx(grid).solution
+    assert count_solutions(solved, limit=2) == 1
+
+    empty = parse_grid("0" * 81)
+    assert count_solutions(empty, limit=2) == 2
+
+
+def test_count_solutions_rejects_bad_limit():
+    grid = parse_grid(DATASET[0]["grid"])
+    with pytest.raises(ValueError):
+        count_solutions(grid, limit=0)
