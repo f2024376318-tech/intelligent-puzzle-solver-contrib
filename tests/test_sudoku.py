@@ -11,6 +11,7 @@ from puzzle_solver.sudoku import (
     SOLVERS,
     count_solutions,
     explain_next_hint,
+    generate_sudoku,
     grid_to_string,
     is_valid_solution,
     parse_grid,
@@ -139,3 +140,37 @@ def test_count_solutions_rejects_bad_limit():
     grid = parse_grid(DATASET[0]["grid"])
     with pytest.raises(ValueError):
         count_solutions(grid, limit=0)
+
+
+def test_generate_sudoku_is_deterministic_and_unique():
+    first = generate_sudoku("easy", seed=123)
+    second = generate_sudoku("easy", seed=123)
+    assert first == second
+    assert first["seed"] == 123
+    assert first["difficulty"] == "easy"
+    assert first["clues"] >= 36
+    assert is_valid_solution(first["solution"], first["puzzle"])
+
+    puzzle = parse_grid(grid_to_string(first["puzzle"]))
+    assert count_solutions(puzzle, limit=2) == 1
+
+
+@pytest.mark.parametrize(
+    "difficulty,min_clues",
+    [("easy", 36), ("medium", 28), ("hard", 28)],
+)
+def test_generate_sudoku_difficulty_clue_bounds(difficulty, min_clues):
+    result = generate_sudoku(difficulty, seed=42)
+    assert result["difficulty"] == difficulty
+    assert result["clues"] >= min_clues
+    assert is_valid_solution(result["solution"], result["puzzle"])
+
+
+def test_generate_sudoku_rejects_bad_difficulty():
+    with pytest.raises(PuzzleError):
+        generate_sudoku("impossible", seed=1)
+
+
+def test_generate_sudoku_rejects_bad_target_clues():
+    with pytest.raises(PuzzleError):
+        generate_sudoku("easy", seed=1, target_clues=5)
