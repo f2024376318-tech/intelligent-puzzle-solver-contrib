@@ -1,0 +1,5 @@
+# Core algorithms and the interactive web studio use only the Python 3.10+ standard library
+# for maximum reproducibility and zero platform-specific build issues.
+
+# Testing framework (required for verification suite)
+pytest>=8.0.0
