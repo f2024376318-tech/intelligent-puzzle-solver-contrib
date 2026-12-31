@@ -22,7 +22,7 @@ from .csp_solver import (
     solve_logic_csp,
     solve_naive_backtracking,
 )
-from .dlx_solver import solve_dlx
+from .dlx_solver import count_solutions, solve_dlx
 from .logic_engine import LogicEngine, explain_next_hint, solve_with_logic
 from .sat_solver import solve_dpll_sat
 
@@ -45,6 +45,7 @@ __all__ = [
     "LogicEngine",
     "copy_grid",
     "count_givens",
+    "count_solutions",
     "explain_next_hint",
     "format_grid",
     "grid_to_string",
