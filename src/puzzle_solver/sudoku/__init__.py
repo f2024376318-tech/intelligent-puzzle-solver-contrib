@@ -23,6 +23,7 @@ from .csp_solver import (
     solve_naive_backtracking,
 )
 from .dlx_solver import count_solutions, solve_dlx
+from .generator import DIFFICULTIES, generate_sudoku, grade_difficulty
 from .logic_engine import LogicEngine, explain_next_hint, solve_with_logic
 from .sat_solver import solve_dpll_sat
 
@@ -42,7 +43,10 @@ __all__ = [
     "UNITS",
     "UNITS_OF",
     "SOLVERS",
+    "DIFFICULTIES",
     "LogicEngine",
+    "generate_sudoku",
+    "grade_difficulty",
     "copy_grid",
     "count_givens",
     "count_solutions",
