@@ -1,0 +1,94 @@
+puzzle_type,instance_id,instance_name,difficulty,algo_key,algorithm,solved,timed_out,nodes_explored,backtracks,runtime_ms,path_length,peak_frontier
+sudoku,easy_01,Classic Starter,easy,naive,Naive Backtracking,True,False,37652,4157,95.7756,,
+sudoku,easy_01,Classic Starter,easy,csp,CSP (MRV + Degree + LCV + FC),True,False,51,0,8.8724,,
+sudoku,easy_01,Classic Starter,easy,ac3,CSP (AC-3 + MRV + LCV),True,False,51,0,14.9981,,
+sudoku,easy_01,Classic Starter,easy,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,51,0,2.2135,,
+sudoku,easy_01,Classic Starter,easy,dlx,Algorithm X (DLX),True,False,81,0,6.4339,,
+sudoku,easy_01,Classic Starter,easy,sat,DPLL SAT (CNF),True,False,0,0,1313.3754,,
+sudoku,easy_02,Symmetric Morning,easy,naive,Naive Backtracking,True,False,1605,151,6.0679,,
+sudoku,easy_02,Symmetric Morning,easy,csp,CSP (MRV + Degree + LCV + FC),True,False,49,0,14.8902,,
+sudoku,easy_02,Symmetric Morning,easy,ac3,CSP (AC-3 + MRV + LCV),True,False,49,0,19.1742,,
+sudoku,easy_02,Symmetric Morning,easy,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,49,0,7.6007,,
+sudoku,easy_02,Symmetric Morning,easy,dlx,Algorithm X (DLX),True,False,81,0,9.0794,,
+sudoku,easy_02,Symmetric Morning,easy,sat,DPLL SAT (CNF),True,False,0,0,1543.191,,
+sudoku,medium_01,Norvig Medium,medium,naive,Naive Backtracking,True,False,170978,18969,638.8547,,
+sudoku,medium_01,Norvig Medium,medium,csp,CSP (MRV + Degree + LCV + FC),True,False,94,37,12.0181,,
+sudoku,medium_01,Norvig Medium,medium,ac3,CSP (AC-3 + MRV + LCV),True,False,63,6,13.0898,,
+sudoku,medium_01,Norvig Medium,medium,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,53,0,4.6817,,
+sudoku,medium_01,Norvig Medium,medium,dlx,Algorithm X (DLX),True,False,81,0,3.1602,,
+sudoku,medium_01,Norvig Medium,medium,sat,DPLL SAT (CNF),True,False,0,0,1264.0944,,
+sudoku,medium_02,Balanced Logic,medium,naive,Naive Backtracking,True,False,121524,13474,756.51,,
+sudoku,medium_02,Balanced Logic,medium,csp,CSP (MRV + Degree + LCV + FC),True,False,68,12,85.2981,,
+sudoku,medium_02,Balanced Logic,medium,ac3,CSP (AC-3 + MRV + LCV),True,False,57,1,77.6105,,
+sudoku,medium_02,Balanced Logic,medium,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,58,1,35.0981,,
+sudoku,medium_02,Balanced Logic,medium,dlx,Algorithm X (DLX),True,False,120,39,12.4713,,
+sudoku,medium_02,Balanced Logic,medium,sat,DPLL SAT (CNF),False,True,1,0,2821.4714,,
+sudoku,hard_01,Norvig Hard 1,hard,naive,Naive Backtracking,False,True,548864,60967,2046.0455,,
+sudoku,hard_01,Norvig Hard 1,hard,csp,CSP (MRV + Degree + LCV + FC),True,False,2400,2028,792.1396,,
+sudoku,hard_01,Norvig Hard 1,hard,ac3,CSP (AC-3 + MRV + LCV),True,False,1243,871,864.4731,,
+sudoku,hard_01,Norvig Hard 1,hard,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,72,0,44.4525,,
+sudoku,hard_01,Norvig Hard 1,hard,dlx,Algorithm X (DLX),True,False,144,63,16.2826,,
+sudoku,hard_01,Norvig Hard 1,hard,sat,DPLL SAT (CNF),True,False,36,27,1661.2569,,
+sudoku,hard_02,Top95 #01,hard,naive,Naive Backtracking,False,True,937984,104202,2059.7225,,
+sudoku,hard_02,Top95 #01,hard,csp,CSP (MRV + Degree + LCV + FC),False,True,9216,7851,2379.256,,
+sudoku,hard_02,Top95 #01,hard,ac3,CSP (AC-3 + MRV + LCV),True,False,7851,5275,2046.0892,,
+sudoku,hard_02,Top95 #01,hard,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,64,0,5.0811,,
+sudoku,hard_02,Top95 #01,hard,dlx,Algorithm X (DLX),True,False,81,0,2.8716,,
+sudoku,hard_02,Top95 #01,hard,sat,DPLL SAT (CNF),True,False,0,0,1034.7742,,
+sudoku,evil_01,AI Escargot (Inkala 2006),evil,naive,Naive Backtracking,True,False,80491,8911,221.7484,,
+sudoku,evil_01,AI Escargot (Inkala 2006),evil,csp,CSP (MRV + Degree + LCV + FC),True,False,1158,1022,401.0725,,
+sudoku,evil_01,AI Escargot (Inkala 2006),evil,ac3,CSP (AC-3 + MRV + LCV),True,False,383,247,145.7582,,
+sudoku,evil_01,AI Escargot (Inkala 2006),evil,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,423,272,186.2805,,
+sudoku,evil_01,AI Escargot (Inkala 2006),evil,dlx,Algorithm X (DLX),True,False,196,115,12.3564,,
+sudoku,evil_01,AI Escargot (Inkala 2006),evil,sat,DPLL SAT (CNF),True,False,9,1,1171.2146,,
+sudoku,evil_02,World's Hardest (Inkala 2012),evil,naive,Naive Backtracking,False,True,329728,36618,2131.6462,,
+sudoku,evil_02,World's Hardest (Inkala 2012),evil,csp,CSP (MRV + Degree + LCV + FC),False,True,4096,3674,2069.2413,,
+sudoku,evil_02,World's Hardest (Inkala 2012),evil,ac3,CSP (AC-3 + MRV + LCV),True,False,1460,986,1046.8763,,
+sudoku,evil_02,World's Hardest (Inkala 2012),evil,logic_csp,Hybrid (Logic + AC-3 CSP),True,False,1460,986,559.4959,,
+sudoku,evil_02,World's Hardest (Inkala 2012),evil,dlx,Algorithm X (DLX),True,False,2101,2020,47.7219,,
+sudoku,evil_02,World's Hardest (Inkala 2012),evil,sat,DPLL SAT (CNF),False,True,14,4,2038.4059,,
+sliding,slide_d04,Shallow Shuffle (Depth ~4),easy,bfs,BFS,True,False,33,0,0.6174,4,28
+sliding,slide_d04,Shallow Shuffle (Depth ~4),easy,ids,IDS (Iterative Deepening),True,False,68,0,0.6731,4,5
+sliding,slide_d04,Shallow Shuffle (Depth ~4),easy,greedy,Greedy Best-First (Manhattan),True,False,5,0,0.2601,4,6
+sliding,slide_d04,Shallow Shuffle (Depth ~4),easy,astar_misplaced,A* (Misplaced Tiles),True,False,5,0,0.2619,4,6
+sliding,slide_d04,Shallow Shuffle (Depth ~4),easy,astar_manhattan,A* (Manhattan),True,False,5,0,0.3025,4,6
+sliding,slide_d04,Shallow Shuffle (Depth ~4),easy,astar_linear,A* (Linear Conflict),True,False,5,0,0.7278,4,6
+sliding,slide_d08,Short Shuffle (Depth ~8),easy,bfs,BFS,True,False,311,0,3.5603,8,190
+sliding,slide_d08,Short Shuffle (Depth ~8),easy,ids,IDS (Iterative Deepening),True,False,794,0,7.0496,8,9
+sliding,slide_d08,Short Shuffle (Depth ~8),easy,greedy,Greedy Best-First (Manhattan),True,False,25,0,2.8245,10,23
+sliding,slide_d08,Short Shuffle (Depth ~8),easy,astar_misplaced,A* (Misplaced Tiles),True,False,19,0,0.5345,8,16
+sliding,slide_d08,Short Shuffle (Depth ~8),easy,astar_manhattan,A* (Manhattan),True,False,13,0,0.5582,8,12
+sliding,slide_d08,Short Shuffle (Depth ~8),easy,astar_linear,A* (Linear Conflict),True,False,13,0,1.8161,8,12
+sliding,slide_d12,Medium Shuffle (Depth ~12),medium,bfs,BFS,True,False,58,0,0.6494,6,39
+sliding,slide_d12,Medium Shuffle (Depth ~12),medium,ids,IDS (Iterative Deepening),True,False,125,0,0.4964,6,7
+sliding,slide_d12,Medium Shuffle (Depth ~12),medium,greedy,Greedy Best-First (Manhattan),True,False,7,0,0.2394,6,5
+sliding,slide_d12,Medium Shuffle (Depth ~12),medium,astar_misplaced,A* (Misplaced Tiles),True,False,7,0,0.2489,6,5
+sliding,slide_d12,Medium Shuffle (Depth ~12),medium,astar_manhattan,A* (Manhattan),True,False,7,0,0.3716,6,5
+sliding,slide_d12,Medium Shuffle (Depth ~12),medium,astar_linear,A* (Linear Conflict),True,False,7,0,0.8107,6,5
+sliding,slide_d16,Deep Shuffle (Depth 16),hard,bfs,BFS,True,False,9139,0,112.4315,16,5482
+sliding,slide_d16,Deep Shuffle (Depth 16),hard,ids,IDS (Iterative Deepening),True,False,41761,0,370.809,16,17
+sliding,slide_d16,Deep Shuffle (Depth 16),hard,greedy,Greedy Best-First (Manhattan),True,False,366,0,14.9661,48,242
+sliding,slide_d16,Deep Shuffle (Depth 16),hard,astar_misplaced,A* (Misplaced Tiles),True,False,582,0,14.9766,16,374
+sliding,slide_d16,Deep Shuffle (Depth 16),hard,astar_manhattan,A* (Manhattan),True,False,76,0,4.9803,16,57
+sliding,slide_d16,Deep Shuffle (Depth 16),hard,astar_linear,A* (Linear Conflict),True,False,42,0,3.869,16,31
+sliding,slide_d20,Challenging (Depth ~20),evil,bfs,BFS,True,False,55409,0,663.6465,20,18858
+sliding,slide_d20,Challenging (Depth ~20),evil,ids,IDS (Iterative Deepening),False,True,291840,0,2002.3268,,
+sliding,slide_d20,Challenging (Depth ~20),evil,greedy,Greedy Best-First (Manhattan),True,False,610,0,29.5686,62,368
+sliding,slide_d20,Challenging (Depth ~20),evil,astar_misplaced,A* (Misplaced Tiles),True,False,2343,0,41.7295,20,1392
+sliding,slide_d20,Challenging (Depth ~20),evil,astar_manhattan,A* (Manhattan),True,False,92,0,3.1152,20,64
+sliding,slide_d20,Challenging (Depth ~20),evil,astar_linear,A* (Linear Conflict),True,False,74,0,3.91,20,51
+nqueens,nq_04,4-Queens,easy,naive,Naive Backtracking,True,False,26,4,0.0648,,
+nqueens,nq_04,4-Queens,easy,csp,CSP (MRV + FC),True,False,8,4,0.096,,
+nqueens,nq_04,4-Queens,easy,min_conflicts,Min-Conflicts,True,False,13,0,0.2187,,
+nqueens,nq_08,8-Queens,easy,naive,Naive Backtracking,True,False,876,105,1.5666,,
+nqueens,nq_08,8-Queens,easy,csp,CSP (MRV + FC),True,False,75,67,0.8195,,
+nqueens,nq_08,8-Queens,easy,min_conflicts,Min-Conflicts,True,False,111,0,2.1437,,
+nqueens,nq_12,12-Queens,medium,naive,Naive Backtracking,True,False,3066,249,8.0124,,
+nqueens,nq_12,12-Queens,medium,csp,CSP (MRV + FC),True,False,153,141,1.1172,,
+nqueens,nq_12,12-Queens,medium,min_conflicts,Min-Conflicts,True,False,37,0,0.3431,,
+nqueens,nq_16,16-Queens,hard,naive,Naive Backtracking,True,False,160712,10036,354.9332,,
+nqueens,nq_16,16-Queens,hard,csp,CSP (MRV + FC),True,False,44,28,1.088,,
+nqueens,nq_16,16-Queens,hard,min_conflicts,Min-Conflicts,True,False,128,0,11.2037,,
+nqueens,nq_20,20-Queens,evil,naive,Naive Backtracking,False,True,687104,34349,2106.9708,,
+nqueens,nq_20,20-Queens,evil,csp,CSP (MRV + FC),True,False,145,125,3.6164,,
+nqueens,nq_20,20-Queens,evil,min_conflicts,Min-Conflicts,True,False,33,0,1.6137,,
